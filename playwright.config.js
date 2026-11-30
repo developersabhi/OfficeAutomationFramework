@@ -39,6 +39,7 @@ export default defineConfig({
 
     // Collect trace when retrying failed tests
     trace: 'on-first-retry',
+    // trace: 'on', // webpage state inspect kar sakte h
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },

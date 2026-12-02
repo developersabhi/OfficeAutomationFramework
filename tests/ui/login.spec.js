@@ -12,7 +12,6 @@ test('Standard user should login successfully', async({loginPage, page})=>{
     Logger.info('Starting successful login test')
     Logger.info('Entering Username and Password')
 
-    await page.pause()
     await loginPage.login(
         loginData.validUser.username,
         loginData.validUser.password

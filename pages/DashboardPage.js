@@ -9,4 +9,9 @@ export class DashboardPage {
             state: 'visible'
         })
     }
+
+    async addProductToCart(productName){
+        const product =  this.page.locator('.inventory_item').filter({ hasText : productName });
+        await product.getByRole('button', { name: 'Add to cart' }).click();
+    }
 }

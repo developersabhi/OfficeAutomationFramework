@@ -8,7 +8,7 @@ test('SauceDemo login page should open', async ({ loginPage })=>{
     await expect(loginPage.loginButton).toBeVisible();
 })
 
-test('Standard user should login successfully', async({loginPage, page})=>{
+test('Standard user should login successfully', async({loginPage, dashboardPage, page})=>{
     Logger.info('Starting successful login test')
     Logger.info('Entering Username and Password')
 
@@ -20,7 +20,8 @@ test('Standard user should login successfully', async({loginPage, page})=>{
     Logger.info('Verifying successful login');
     await expect(page).toHaveURL(/inventory.html/);
     // await expect(page).toHaveURL(/inventory123.html/);
-    await expect(page.locator('.inventory_list')).toBeVisible();
+    // await expect(page.locator('.inventory_list')).toBeVisible();
+    await dashboardPage.verifyDashboard();
     Logger.info('Login test completed successfully');
 })
 
